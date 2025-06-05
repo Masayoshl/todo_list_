@@ -83,7 +83,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     return Category(
       id: null, // ID will be assigned by the database
       title: title,
-      color: color,
+      color: color.name,
     );
   }
 }

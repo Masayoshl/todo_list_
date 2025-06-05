@@ -58,7 +58,7 @@ class TaskFormBottomSheet extends StatefulWidget {
 class _TaskFormBottomSheetState extends State<TaskFormBottomSheet> {
   late final TextEditingController _titleController;
   late final TextEditingController _descriptionController;
-
+  final formKey = GlobalKey<FormState>(debugLabel: 'taskFormKey');
   @override
   void initState() {
     _titleController = TextEditingController(text: widget.initialTitle);
@@ -76,15 +76,9 @@ class _TaskFormBottomSheetState extends State<TaskFormBottomSheet> {
   }
 
   void _submit() {
+    if (!formKey.currentState!.validate()) return;
     final name = _titleController.text.trim();
     final description = _descriptionController.text.trim();
-
-    if (name.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please enter a task name')));
-      return;
-    }
 
     final taskData = (title: name, description: description);
     Navigator.of(context).pop(taskData);
@@ -103,20 +97,23 @@ class _TaskFormBottomSheetState extends State<TaskFormBottomSheet> {
           color: theme.colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 8),
-            FormTitle(text: widget.title),
-            FormSubtitle(text: widget.subtitle),
-            const SizedBox(height: 8),
-            TitleFiled(titleController: _titleController),
-            const SizedBox(height: 4),
-            DescriptionField(descriptionController: _descriptionController),
-            const SizedBox(height: 4),
-            ConfirmButton(onPressed: _submit, label: widget.buttonLabel),
-          ],
+        child: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 8),
+              FormTitle(text: widget.title),
+              FormSubtitle(text: widget.subtitle),
+              const SizedBox(height: 8),
+              TitleFiled(titleController: _titleController),
+              const SizedBox(height: 4),
+              DescriptionField(descriptionController: _descriptionController),
+              const SizedBox(height: 4),
+              ConfirmButton(onPressed: _submit, label: widget.buttonLabel),
+            ],
+          ),
         ),
       ),
     );

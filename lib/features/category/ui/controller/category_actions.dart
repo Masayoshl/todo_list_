@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_app/core/enums/category_colors.dart';
 import 'package:todo_app/domain/models/category.dart';
 import 'package:todo_app/shared/widgets/bottom_sheets/category_form_bottom_sheet.dart';
 import 'package:todo_app/shared/widgets/dialog/delete_dialog.dart';
@@ -37,7 +38,7 @@ class CategoryActions {
         subtitle: 'Change the name and color of your category',
         buttonLabel: 'Change',
         initialTitle: category.title,
-        initialColor: category.color,
+        initialColor: CategoryColor.fromString(category.color),
       );
 
       if (result != null && context.mounted) {
@@ -46,7 +47,7 @@ class CategoryActions {
         if (state is CategoryLoaded) {
           final updatedCategory = state.category.copyWith(
             title: result.title,
-            color: result.color,
+            color: result.color.name,
           );
 
           bloc.add(UpdateCategory(updatedCategory));

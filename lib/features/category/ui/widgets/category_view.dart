@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_app/config/theme/app_theme.dart';
+import 'package:todo_app/core/enums/category_colors.dart';
 
 import 'package:todo_app/features/category/ui/controller/task_actions.dart';
 
@@ -64,7 +65,7 @@ class _CategoryViewState extends State<CategoryView>
             } else if (state is CategoryLoaded) {
               final theme = AppTheme.buildScopedTheme(
                 base: Theme.of(context),
-                seedColor: state.category.color.color,
+                seedColor: CategoryColor.fromString(state.category.color).color,
               );
 
               return Theme(

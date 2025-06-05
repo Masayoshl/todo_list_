@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:drift/drift.dart';
-import 'package:todo_app/core/enums/category_colors.dart';
+
 import 'package:todo_app/data/datasources/app_database.dart';
 import 'package:todo_app/di/injector.dart';
 import 'package:todo_app/domain/models/category.dart';
@@ -18,7 +18,7 @@ class CategoryDriftRepo extends CategoryRepo {
           .insert(
             CategoriesCompanion(
               title: Value(category.title),
-              color: Value(category.color.name),
+              color: Value(category.color),
             ),
           );
     } catch (e) {
@@ -55,7 +55,7 @@ class CategoryDriftRepo extends CategoryRepo {
             (driftCategory) => Category(
               id: driftCategory.id,
               title: driftCategory.title,
-              color: CategoryColor.fromString(driftCategory.color),
+              color: driftCategory.color,
             ),
           )
           .toList();
@@ -76,7 +76,7 @@ class CategoryDriftRepo extends CategoryRepo {
       return Category(
         id: category.id,
         title: category.title,
-        color: CategoryColor.fromString(category.color),
+        color: category.color,
       );
     } catch (e) {
       log('Error getting category by ID: $e');
@@ -96,7 +96,7 @@ class CategoryDriftRepo extends CategoryRepo {
         CategoriesCompanion(
           id: Value(category.id!),
           title: Value(category.title),
-          color: Value(category.color.name),
+          color: Value(category.color),
         ),
       );
     } catch (e) {

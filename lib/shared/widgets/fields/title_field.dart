@@ -8,7 +8,7 @@ class TitleFiled extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       autofocus: true,
       controller: _titleController,
       maxLength: 32,
@@ -17,6 +17,15 @@ class TitleFiled extends StatelessWidget {
         labelText: 'Title',
         hintText: 'Enter task title',
       ),
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return 'Title can\'t be empty';
+        }
+        if (value.trim().length < 3) {
+          return 'Title is too short';
+        }
+        return null;
+      },
     );
   }
 }

@@ -60,7 +60,7 @@ class CategoryFormBottomSheet extends StatefulWidget {
 class _CategoryFormBottomSheetState extends State<CategoryFormBottomSheet> {
   final _titleController = TextEditingController();
   late CategoryColor selectedColor;
-
+  final formKey = GlobalKey<FormState>(debugLabel: 'categoryFormKey');
   @override
   void initState() {
     super.initState();
@@ -75,17 +75,13 @@ class _CategoryFormBottomSheetState extends State<CategoryFormBottomSheet> {
   }
 
   void _submit() {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
     final title = _titleController.text.trim();
     log(
       '${widget.buttonLabel} category with name: $title and color: $selectedColor',
     );
-
-    if (title.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a category name')),
-      );
-      return;
-    }
 
     final result = (title: title, color: selectedColor);
     Navigator.of(context).pop(result);
@@ -104,27 +100,30 @@ class _CategoryFormBottomSheetState extends State<CategoryFormBottomSheet> {
           color: theme.colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 8),
-            FormTitle(text: widget.title),
-            FormSubtitle(text: widget.subtitle),
-            const SizedBox(height: 8),
-            TitleFiled(titleController: _titleController),
-            const SizedBox(height: 8),
-            ColorPickerListView(
-              initialColor: widget.initialColor,
-              onColorSelected: (color) {
-                setState(() {
-                  selectedColor = color;
-                });
-              },
-            ),
-            const SizedBox(height: 4),
-            ConfirmButton(onPressed: _submit, label: widget.buttonLabel),
-          ],
+        child: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 8),
+              FormTitle(text: widget.title),
+              FormSubtitle(text: widget.subtitle),
+              const SizedBox(height: 8),
+              TitleFiled(titleController: _titleController),
+              const SizedBox(height: 8),
+              ColorPickerListView(
+                initialColor: widget.initialColor,
+                onColorSelected: (color) {
+                  setState(() {
+                    selectedColor = color;
+                  });
+                },
+              ),
+              const SizedBox(height: 4),
+              ConfirmButton(onPressed: _submit, label: widget.buttonLabel),
+            ],
+          ),
         ),
       ),
     );

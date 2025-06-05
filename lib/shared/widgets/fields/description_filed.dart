@@ -10,7 +10,7 @@ class DescriptionField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       controller: _descriptionController,
       maxLines: 5,
       maxLength: 512,

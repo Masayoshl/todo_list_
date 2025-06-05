@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_app/core/enums/category_colors.dart';
 import 'package:todo_app/features/home/ui/bloc/home_bloc.dart';
 import 'package:todo_app/features/home/ui/widget/category_list_tile.dart';
 
@@ -29,7 +30,7 @@ class HomeBody extends StatelessWidget {
                 final category = categories[index];
                 return CategoryListTile(
                   label: category.title,
-                  categoryColor: category.color.color,
+                  categoryColor: CategoryColor.fromString(category.color).color,
 
                   onTap: () async {
                     await Navigator.pushNamed(
