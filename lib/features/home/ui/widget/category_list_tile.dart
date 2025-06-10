@@ -1,29 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:todo_app/config/theme/app_theme.dart';
 
 class CategoryListTile extends StatelessWidget {
   final String label;
   final Color categoryColor;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
   final double height = 68.0;
   const CategoryListTile({
     super.key,
     required this.label,
     required this.onTap,
     required this.categoryColor,
+    required this.onLongPress,
   });
 
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(10);
     final theme = Theme.of(context);
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: categoryColor,
+    final colorScheme = AppTheme.createColorScheme(
       brightness: theme.brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+      seedColor: categoryColor,
     );
 
     return Container(
-      height: height,
+      height: 68.0,
       padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Material(
         elevation: 2.5,
@@ -31,11 +33,12 @@ class CategoryListTile extends StatelessWidget {
         child: InkWell(
           borderRadius: borderRadius,
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Ink(
             padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
             decoration: BoxDecoration(
               borderRadius: borderRadius,
-              color: colorScheme.primaryContainer,
+              color: colorScheme.primary,
             ),
             child: Align(
               alignment: Alignment.centerLeft,

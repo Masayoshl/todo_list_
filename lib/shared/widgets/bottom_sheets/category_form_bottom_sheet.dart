@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:todo_app/core/enums/category_colors.dart';
 import 'package:todo_app/shared/widgets/buttons/confirm_button.dart';
-import 'package:todo_app/shared/widgets/color_piker_list_view.dart';
+import 'package:todo_app/shared/widgets/color_piker/color_piker_list_view.dart';
 import 'package:todo_app/shared/widgets/fields/title_field.dart';
 import 'package:todo_app/shared/widgets/text/form_subtitle.dart';
 import 'package:todo_app/shared/widgets/text/form_title.dart';
@@ -19,8 +19,8 @@ class CategoryFormBottomSheet extends StatefulWidget {
     required this.title,
     required this.subtitle,
     required this.buttonLabel,
-    this.initialTitle = '',
-    this.initialColor = CategoryColor.green,
+    required this.initialTitle,
+    required this.initialColor,
   });
 
   static Future<({String title, CategoryColor color})?> show({
@@ -28,8 +28,8 @@ class CategoryFormBottomSheet extends StatefulWidget {
     required String title,
     required String subtitle,
     required String buttonLabel,
-    String initialTitle = '',
-    CategoryColor initialColor = CategoryColor.green,
+    required String initialTitle,
+    required CategoryColor initialColor,
   }) async {
     return await showModalBottomSheet<({String title, CategoryColor color})>(
       showDragHandle: true,
@@ -93,6 +93,7 @@ class _CategoryFormBottomSheetState extends State<CategoryFormBottomSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return GestureDetector(
+      key: ValueKey('CategoryFormGestureDetector'),
       onTap: () => FocusScope.of(context).unfocus(),
       child: Container(
         padding: EdgeInsets.only(left: 16, right: 16, bottom: 24 + bottomInset),
@@ -110,7 +111,7 @@ class _CategoryFormBottomSheetState extends State<CategoryFormBottomSheet> {
               FormTitle(text: widget.title),
               FormSubtitle(text: widget.subtitle),
               const SizedBox(height: 8),
-              TitleFiled(titleController: _titleController),
+              TitleField(titleController: _titleController),
               const SizedBox(height: 8),
               ColorPickerListView(
                 initialColor: widget.initialColor,

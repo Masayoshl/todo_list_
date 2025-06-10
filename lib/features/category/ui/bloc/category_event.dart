@@ -39,7 +39,11 @@ final class AddTask extends CategoryEvent {
   final String? taskDescription;
   final int categoryId;
 
-  const AddTask(this.taskTitle, this.taskDescription, this.categoryId);
+  const AddTask({
+    required this.taskTitle,
+    this.taskDescription,
+    required this.categoryId,
+  });
 
   @override
   List<Object> get props => [taskTitle, taskDescription ?? '', categoryId];

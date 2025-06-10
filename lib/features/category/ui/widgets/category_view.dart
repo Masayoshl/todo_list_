@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_app/config/theme/app_theme.dart';
 import 'package:todo_app/core/enums/category_colors.dart';
 
-import 'package:todo_app/features/category/ui/controller/task_actions.dart';
+import 'package:todo_app/features/category/ui/utils/task_actions.dart';
 
 import 'package:todo_app/features/category/ui/enums/category_page_destinations.dart';
 import 'package:todo_app/features/category/ui/bloc/category_bloc.dart';
@@ -57,41 +57,51 @@ class _CategoryViewState extends State<CategoryView>
       listener: (context, state) {
         Navigator.of(context).pop();
       },
-      child: Scaffold(
-        body: BlocBuilder<CategoryBloc, CategoryState>(
-          builder: (context, state) {
-            if (state is CategoryLoading || state is CategoryInitial) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is CategoryLoaded) {
-              final theme = AppTheme.buildScopedTheme(
-                base: Theme.of(context),
-                seedColor: CategoryColor.fromString(state.category.color).color,
-              );
+      child: BlocBuilder<CategoryBloc, CategoryState>(
+        builder: (context, state) {
+          if (state is CategoryLoading || state is CategoryInitial) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (state is CategoryLoaded) {
+            //
+            final theme = AppTheme.scopedTheme(
+              baseTheme: Theme.of(context),
+              seedColor: CategoryColor.fromString(state.category.color).color,
+            );
 
-              return Theme(
-                data: theme,
-                child: Scaffold(
-                  appBar: CategoryAppBar(
-                    category: state.category,
-                    tabController: tabController,
-                    tabs: tabs,
-                  ),
-                  body: CategoryBody(tabController: tabController),
-                  floatingActionButton: AddFloatingActionButton(
-                    title: 'Add Task',
-                    tooltip: 'Add a new Task',
-                    onPressed: () async =>
-                        TaskActions.onAddTaskPressed(context, state.category),
-                  ),
+            return Theme(
+              data: theme,
+              //
+              child: Scaffold(
+                //
+                appBar: CategoryAppBar(
+                  category: state.category,
+                  tabController: tabController,
+                  tabs: tabs,
                 ),
-              );
-            } else if (state is CategoryError) {
-              return Center(child: Text(state.message));
-            } else {
-              return const SizedBox.shrink();
-            }
-          },
-        ),
+
+                //
+                body: CategoryBody(tabController: tabController),
+
+                //
+                floatingActionButton: Builder(
+                  builder: (context) {
+                    return AddFloatingActionButton(
+                      title: 'Add Task',
+                      tooltip: 'Add a new Task',
+                      onPressed: () async =>
+                          TaskActions.createTask(context, state.category),
+                    );
+                  },
+                ),
+                //
+              ),
+            );
+          } else if (state is CategoryError) {
+            return Center(child: Text(state.message));
+          } else {
+            return const SizedBox.shrink();
+          }
+        },
       ),
     );
   }

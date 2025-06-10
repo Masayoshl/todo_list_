@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_app/features/home/ui/bloc/home_bloc.dart';
+
+import 'package:todo_app/features/home/ui/utils/home_actions.dart';
 import 'package:todo_app/features/home/ui/widget/home_body.dart';
-import 'package:todo_app/shared/widgets/bottom_sheets/category_form_bottom_sheet.dart';
 
 import 'package:todo_app/shared/widgets/buttons/add_floating_action_button.dart';
 import 'package:todo_app/shared/widgets/buttons/theme_mode_button.dart';
@@ -29,19 +28,7 @@ class HomeView extends StatelessWidget {
       floatingActionButton: AddFloatingActionButton(
         title: 'Add Category',
         tooltip: 'Add a new Category',
-        onPressed: () async {
-          final newCategoryData = await CategoryFormBottomSheet.show(
-            context: context,
-            title: 'New Category',
-            subtitle: 'Create a new category to organize your tasks.',
-            buttonLabel: 'Create',
-          );
-          if (newCategoryData != null && context.mounted) {
-            context.read<HomeBloc>().add(
-              AddCategory(newCategoryData.title, newCategoryData.color),
-            );
-          }
-        },
+        onPressed: () => HomeActions.createCategory(context),
       ),
     );
   }

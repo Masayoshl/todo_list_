@@ -50,6 +50,7 @@ class TaskListTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
             children: [
+              //Subtitle
               Text(
                 task.description,
                 maxLines: 5,
@@ -61,6 +62,7 @@ class TaskListTile extends StatelessWidget {
                 ),
               ),
 
+              //Created At
               Text(
                 'Created at: ${DateFormat(' dd-MM-yyyy  HH:mm').format(task.createdAt)}',
                 style: theme.textTheme.bodySmall?.copyWith(

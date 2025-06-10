@@ -6,7 +6,7 @@ class ConfirmButton extends StatelessWidget {
   const ConfirmButton({
     super.key,
     required this.onPressed,
-    this.label = 'Create',
+    required this.label,
   });
 
   @override

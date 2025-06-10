@@ -24,10 +24,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(HomeLoading());
     try {
       final categories = await categoryRepo.getAllCategories();
-      if (categories.isEmpty) {
-        emit(HomeEmpty());
-        return;
-      }
+
       emit(HomeLoaded(categories));
     } catch (e) {
       emit(HomeError('Failed to load categories: $e'));
@@ -80,10 +77,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required String title,
     required CategoryColor color,
   }) {
-    return Category(
-      id: null, // ID will be assigned by the database
-      title: title,
-      color: color.name,
-    );
+    return Category(title: title, color: color.name);
   }
 }

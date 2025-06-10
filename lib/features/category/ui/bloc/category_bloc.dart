@@ -124,10 +124,9 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     required int categoryId,
   }) {
     return Task(
-      id: null, // ID will be assigned by the database
       title: title,
       description: description,
-      isCompleted: false,
+
       createdAt: DateTime.now(),
       categoryId: categoryId,
     );

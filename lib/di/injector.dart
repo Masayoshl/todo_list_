@@ -7,6 +7,12 @@ final getIt = GetIt.instance;
 
 void setupDependencies() {
   getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
-  getIt.registerLazySingleton<CategoryDriftRepo>(() => CategoryDriftRepo());
-  getIt.registerLazySingleton<TaskDriftRepo>(() => TaskDriftRepo());
+
+  getIt.registerLazySingleton<CategoryDriftRepo>(
+    () => CategoryDriftRepo(getIt.get<AppDatabase>()),
+  );
+
+  getIt.registerLazySingleton<TaskDriftRepo>(
+    () => TaskDriftRepo(getIt.get<AppDatabase>()),
+  );
 }

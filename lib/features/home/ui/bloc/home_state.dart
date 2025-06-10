@@ -20,13 +20,6 @@ final class HomeLoaded extends HomeState {
   List<Object> get props => [categories];
 }
 
-final class HomeEmpty extends HomeState {
-  const HomeEmpty();
-
-  @override
-  List<Object> get props => [];
-}
-
 final class HomeError extends HomeState {
   final String message;
 

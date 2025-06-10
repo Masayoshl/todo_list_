@@ -9,10 +9,10 @@ class Task extends Equatable {
   final DateTime createdAt;
   final int categoryId;
   const Task({
-    required this.id,
+    this.id,
     required this.title,
     required this.description,
-    required this.isCompleted,
+    this.isCompleted = false,
     required this.createdAt,
     required this.categoryId,
   });

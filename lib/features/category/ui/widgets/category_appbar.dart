@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:todo_app/domain/models/category.dart';
 
-import 'package:todo_app/features/category/ui/controller/category_actions.dart';
-
-import 'package:todo_app/shared/widgets/bottom_sheets/settings_bottom_sheet.dart';
+import 'package:todo_app/features/category/ui/utils/category_actions.dart';
 
 class CategoryAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CategoryAppBar({
@@ -39,18 +37,8 @@ class CategoryAppBar extends StatelessWidget implements PreferredSizeWidget {
         Builder(
           builder: (context) {
             return IconButton(
-              onPressed: () async {
-                await SettingsBottomSheet.show(
-                  context: context,
-                  title: 'Category Settings',
-                  editLabel: 'Edit Category',
-                  deleteLabel: 'Delete Category',
-                  onEdit: () async =>
-                      CategoryActions.onEditCategory(context, category),
-                  onDelete: () async =>
-                      CategoryActions.onDeleteCategory(context, category),
-                );
-              },
+              onPressed: () async =>
+                  CategoryActions.onCategorySettingsPressed(context, category),
               icon: Icon(Icons.more_vert_rounded),
             );
           },

@@ -17,8 +17,8 @@ class TaskFormBottomSheet extends StatefulWidget {
     required this.title,
     required this.subtitle,
     required this.buttonLabel,
-    this.initialTitle = '',
-    this.initialDescription = '',
+    required this.initialTitle,
+    required this.initialDescription,
   });
 
   static Future<({String title, String? description})?> show({
@@ -26,8 +26,8 @@ class TaskFormBottomSheet extends StatefulWidget {
     required String title,
     required String subtitle,
     required String buttonLabel,
-    String initialTitle = '',
-    String initialDescription = '',
+    required initialTitle,
+    required String initialDescription,
   }) async {
     return await showModalBottomSheet<({String title, String? description})>(
       showDragHandle: true,
@@ -36,7 +36,7 @@ class TaskFormBottomSheet extends StatefulWidget {
       isScrollControlled: true,
       useRootNavigator: true,
       context: context,
-      useSafeArea: true,
+
       builder: (context) => TaskFormBottomSheet(
         title: title,
         subtitle: subtitle,
@@ -90,7 +90,13 @@ class _TaskFormBottomSheetState extends State<TaskFormBottomSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return GestureDetector(
-      onTap: () => FocusScope.of(context).unfocus(),
+      key: ValueKey('TaskFormGestureDetector'),
+      onTap: () {
+        // Более агрессивный unfocus для множественных полей
+        FocusScope.of(context).unfocus();
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+
       child: Container(
         padding: EdgeInsets.only(left: 16, right: 16, bottom: 24 + bottomInset),
         decoration: BoxDecoration(
@@ -107,9 +113,13 @@ class _TaskFormBottomSheetState extends State<TaskFormBottomSheet> {
               FormTitle(text: widget.title),
               FormSubtitle(text: widget.subtitle),
               const SizedBox(height: 8),
-              TitleFiled(titleController: _titleController),
+              FocusScope(child: TitleField(titleController: _titleController)),
               const SizedBox(height: 4),
-              DescriptionField(descriptionController: _descriptionController),
+              FocusScope(
+                child: DescriptionField(
+                  descriptionController: _descriptionController,
+                ),
+              ),
               const SizedBox(height: 4),
               ConfirmButton(onPressed: _submit, label: widget.buttonLabel),
             ],
