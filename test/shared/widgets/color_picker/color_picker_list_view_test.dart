@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_app/core/enums/category_colors.dart';
-import 'package:todo_app/shared/widgets/color_piker/color_piker_list_view.dart';
-import 'package:todo_app/shared/widgets/color_piker/color_piker_item.dart';
+import 'package:todo_app/shared/widgets/color_picker/color_picker_list_view.dart';
+import 'package:todo_app/shared/widgets/color_picker/color_picker_item.dart';
 
 void main() {
   group('ColorPickerListView', () {

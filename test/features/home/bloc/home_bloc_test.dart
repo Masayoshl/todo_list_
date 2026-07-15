@@ -6,7 +6,7 @@ import 'package:todo_app/domain/models/category.dart';
 
 import 'package:todo_app/features/home/ui/bloc/home_bloc.dart';
 
-import '../../../helpers/moks/repo/mock_category_repo.dart';
+import '../../../helpers/mocks/repo/mock_category_repo.dart';
 
 void main() {
   late MockCategoryRepo mockCategoryRepo;

@@ -14,7 +14,7 @@ import 'package:todo_app/features/category/ui/widgets/category_body.dart';
 import 'package:todo_app/features/category/ui/widgets/category_view.dart';
 import 'package:todo_app/shared/widgets/buttons/add_floating_action_button.dart';
 
-import '../../../helpers/moks/bloc/mock_category_bloc.dart';
+import '../../../helpers/mocks/bloc/mock_category_bloc.dart';
 
 void main() {
   late CategoryBloc categoryBloc;

@@ -11,8 +11,8 @@ import 'package:todo_app/features/home/ui/widget/home_view.dart';
 import 'package:todo_app/shared/widgets/buttons/add_floating_action_button.dart';
 import 'package:todo_app/shared/widgets/buttons/theme_mode_button.dart';
 
-import '../../../helpers/moks/bloc/mock_home_bloc.dart';
-import '../../../helpers/moks/bloc/mock_theme_cubit.dart';
+import '../../../helpers/mocks/bloc/mock_home_bloc.dart';
+import '../../../helpers/mocks/bloc/mock_theme_cubit.dart';
 
 void main() {
   late HomeBloc homeBloc;

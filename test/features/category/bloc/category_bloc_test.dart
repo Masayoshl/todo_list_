@@ -5,8 +5,8 @@ import 'package:todo_app/domain/models/category.dart';
 import 'package:todo_app/domain/models/task.dart';
 import 'package:todo_app/features/category/ui/bloc/category_bloc.dart';
 
-import '../../../helpers/moks/repo/mock_category_repo.dart';
-import '../../../helpers/moks/repo/mock_task_repo.dart';
+import '../../../helpers/mocks/repo/mock_category_repo.dart';
+import '../../../helpers/mocks/repo/mock_task_repo.dart';
 
 void main() {
   late MockCategoryRepo mockCategoryRepo;

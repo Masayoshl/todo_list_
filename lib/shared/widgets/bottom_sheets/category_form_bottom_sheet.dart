@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:todo_app/core/enums/category_colors.dart';
 import 'package:todo_app/shared/widgets/buttons/confirm_button.dart';
-import 'package:todo_app/shared/widgets/color_piker/color_piker_list_view.dart';
+import 'package:todo_app/shared/widgets/color_picker/color_picker_list_view.dart';
 import 'package:todo_app/shared/widgets/fields/title_field.dart';
 import 'package:todo_app/shared/widgets/text/form_subtitle.dart';
 import 'package:todo_app/shared/widgets/text/form_title.dart';

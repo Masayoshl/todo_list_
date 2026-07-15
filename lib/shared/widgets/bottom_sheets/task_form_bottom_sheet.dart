@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:todo_app/shared/widgets/buttons/confirm_button.dart';
-import 'package:todo_app/shared/widgets/fields/description_filed.dart';
+import 'package:todo_app/shared/widgets/fields/description_field.dart';
 import 'package:todo_app/shared/widgets/fields/title_field.dart';
 import 'package:todo_app/shared/widgets/text/form_subtitle.dart';
 import 'package:todo_app/shared/widgets/text/form_title.dart';

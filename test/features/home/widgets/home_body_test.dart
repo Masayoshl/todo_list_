@@ -10,7 +10,7 @@ import 'package:todo_app/features/home/ui/widget/category_list_tile.dart';
 import 'package:todo_app/features/home/ui/widget/category_list_tile_view.dart';
 import 'package:todo_app/features/home/ui/widget/home_body.dart';
 
-import '../../../helpers/moks/bloc/mock_home_bloc.dart';
+import '../../../helpers/mocks/bloc/mock_home_bloc.dart';
 
 void main() {
   late HomeBloc homeBloc;

@@ -1,8 +1,0 @@
-{
-    "workbench.colorCustomizations": {
-        "activityBar.background": "#432241",
-        "titleBar.activeBackground": "#5D2F5B",
-        "titleBar.activeForeground": "#FCF9FC"
-    },
-    "editor.minimap.enabled": false
-}

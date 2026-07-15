@@ -1,5 +1,5 @@
 name: todo_app
-description: "A new Flutter project."
+description: "A local-first task manager built with Flutter."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
